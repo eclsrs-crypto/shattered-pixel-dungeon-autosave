@@ -23,6 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.items.rings;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -78,6 +79,13 @@ public class Ring extends KindofMisc {
 	
 	@SuppressWarnings("unchecked")
 	public static void initGems() {
+		if (SPDSettings.autoIdentify()) {
+			handler = new ItemStatusHandler<>( (Class<? extends Ring>[])Generator.Category.RING.classes, gems );
+			for (Class<? extends Ring> r : (Class<? extends Ring>[])Generator.Category.RING.classes) {
+				handler.know( r );
+			}
+			return;
+		}
 		handler = new ItemStatusHandler<>( (Class<? extends Ring>[])Generator.Category.RING.classes, gems );
 	}
 
@@ -101,6 +109,9 @@ public class Ring extends KindofMisc {
 	public Ring() {
 		super();
 		reset();
+		if (SPDSettings.autoIdentify()) {
+			identify(false);
+		}
 	}
 
 	//anonymous rings are always IDed, do not affect ID status,
@@ -275,6 +286,9 @@ public class Ring extends KindofMisc {
 		//30% chance to be cursed
 		if (Random.Float() < 0.3f) {
 			cursed = true;
+		}
+		if (SPDSettings.autoIdentify()) {
+			identify(false);
 		}
 		
 		return this;
