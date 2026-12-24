@@ -69,6 +69,79 @@ public class GamesInProgress {
 			return gameFolder(slot) + "/" + Messages.format(DEPTH_BRANCH_FILE, depth, branch);
 		}
 	}
+
+	private static final String CP_PREFIX = "cp_";
+
+	public static boolean hasCheckpoint( int slot ){
+		String cpGame = gameFolder(slot) + "/" + CP_PREFIX + GAME_FILE;
+		return FileUtils.dirExists(gameFolder(slot))
+				&& FileUtils.fileLength(cpGame) > 1;
+	}
+
+	public static void saveCheckpoint( int slot ){
+		if (!gameExists(slot)) return;
+		try {
+			String folder = gameFolder(slot);
+
+			for (String file : FileUtils.filesInDir(folder)){
+				if (file.startsWith(CP_PREFIX)){
+					FileUtils.deleteFile(folder + "/" + file);
+				}
+			}
+
+			Bundle gameBundle = FileUtils.bundleFromFile(gameFile(slot));
+			FileUtils.bundleToFile(folder + "/" + CP_PREFIX + GAME_FILE, gameBundle);
+
+			for (String file : FileUtils.filesInDir(folder)){
+				if (file.startsWith("depth") && file.endsWith(".dat")){
+					Bundle depthBundle = FileUtils.bundleFromFile(folder + "/" + file);
+					FileUtils.bundleToFile(folder + "/" + CP_PREFIX + file, depthBundle);
+				}
+			}
+		} catch (IOException e) {
+			ShatteredPixelDungeon.reportException(e);
+		}
+	}
+
+	public static boolean restoreCheckpoint( int slot ){
+		if (!hasCheckpoint(slot)) return false;
+		try {
+			String folder = gameFolder(slot);
+
+			for (String file : FileUtils.filesInDir(folder)){
+				if (file.startsWith("depth") && file.endsWith(".dat")){
+					FileUtils.deleteFile(folder + "/" + file);
+				}
+			}
+
+			Bundle gameBundle = FileUtils.bundleFromFile(folder + "/" + CP_PREFIX + GAME_FILE);
+			FileUtils.bundleToFile(gameFile(slot), gameBundle);
+
+			for (String file : FileUtils.filesInDir(folder)){
+				if (file.startsWith(CP_PREFIX + "depth") && file.endsWith(".dat")){
+					String origName = file.substring(CP_PREFIX.length());
+					Bundle depthBundle = FileUtils.bundleFromFile(folder + "/" + file);
+					FileUtils.bundleToFile(folder + "/" + origName, depthBundle);
+				}
+			}
+
+			setUnknown(slot);
+			return true;
+		} catch (IOException e) {
+			ShatteredPixelDungeon.reportException(e);
+			return false;
+		}
+	}
+
+	public static void deleteCheckpoint( int slot ){
+		String folder = gameFolder(slot);
+		if (!FileUtils.dirExists(folder)) return;
+		for (String file : FileUtils.filesInDir(folder)){
+			if (file.startsWith(CP_PREFIX)){
+				FileUtils.deleteFile(folder + "/" + file);
+			}
+		}
+	}
 	
 	public static int firstEmpty(){
 		for (int i = 1; i <= MAX_SLOTS; i++){
