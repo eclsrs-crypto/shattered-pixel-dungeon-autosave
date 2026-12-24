@@ -861,6 +861,7 @@ public class HeroSelectScene extends PixelScene {
 
 			CheckBox chkHero;
 			CheckBox chkChals;
+			CheckBox chkAutoIdentify;
 			OptionSlider optChals;
 
 			public WndRandomize(){
@@ -888,6 +889,17 @@ public class HeroSelectScene extends PixelScene {
 				chkChals.setRect(0, 20, 120, 16);
 				add(chkChals);
 
+				chkAutoIdentify = new CheckBox(Messages.get(HeroSelectScene.class, "randomize_auto_identify")){
+					@Override
+					protected void onClick() {
+						super.onClick();
+						SPDSettings.autoIdentify(checked());
+					}
+				};
+				chkAutoIdentify.setRect(0, 40, 120, 16);
+				chkAutoIdentify.checked(SPDSettings.autoIdentify());
+				add(chkAutoIdentify);
+
 				int max = Challenges.MAX_CHALS;
 				optChals = new OptionSlider(Messages.get(HeroSelectScene.class, "randomize_chals_title"), "0", Integer.toString(max), 0, max) {
 					@Override
@@ -897,7 +909,7 @@ public class HeroSelectScene extends PixelScene {
 				};
 				optChals.enable(false);
 				optChals.setSelectedValue(Challenges.activeChallenges(SPDSettings.challenges()));
-				optChals.setRect(0, 38, 120, 22);
+				optChals.setRect(0, 60, 120, 22);
 				add(optChals);
 
 				chkChals.checked(chalWasRandomized);
@@ -909,7 +921,7 @@ public class HeroSelectScene extends PixelScene {
 						hide();
 					}
 				};
-				btnCancel.setRect(61, 64, 60, 16);
+				btnCancel.setRect(61, 86, 60, 16);
 				add(btnCancel);
 
 				RedButton btnConfirm = new RedButton(Messages.get(HeroSelectScene.class, "randomize_confirm")){
@@ -917,6 +929,8 @@ public class HeroSelectScene extends PixelScene {
 					protected void onClick() {
 						super.onClick();
 						hide();
+
+						SPDSettings.autoIdentify(chkAutoIdentify.checked());
 
 						if (chkChals.checked()){
 							int chals = optChals.getSelectedValue();
@@ -946,7 +960,7 @@ public class HeroSelectScene extends PixelScene {
 						}
 					}
 				};
-				btnConfirm.setRect(0, 64, 60, 16);
+				btnConfirm.setRect(0, 86, 60, 16);
 				add(btnConfirm);
 
 				resize(120, (int)btnConfirm.bottom());
