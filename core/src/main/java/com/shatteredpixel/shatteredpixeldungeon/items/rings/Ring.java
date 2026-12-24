@@ -110,7 +110,9 @@ public class Ring extends KindofMisc {
 		super();
 		reset();
 		if (SPDSettings.autoIdentify()) {
-			identify(false);
+			setKnown();
+			levelKnown = true;
+			levelsToID = 0;
 		}
 	}
 
@@ -175,7 +177,7 @@ public class Ring extends KindofMisc {
 				handler.know(this);
 			}
 
-			if (Dungeon.hero.isAlive()) {
+			if (Dungeon.hero != null && Dungeon.hero.isAlive()) {
 				Catalog.setSeen(getClass());
 				Statistics.itemTypesDiscovered.add(getClass());
 			}
@@ -288,7 +290,9 @@ public class Ring extends KindofMisc {
 			cursed = true;
 		}
 		if (SPDSettings.autoIdentify()) {
-			identify(false);
+			setKnown();
+			levelKnown = true;
+			levelsToID = 0;
 		}
 		
 		return this;
