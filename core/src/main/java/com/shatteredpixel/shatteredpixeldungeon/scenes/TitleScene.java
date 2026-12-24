@@ -27,34 +27,18 @@ import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BannerSprites;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Fireball;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.News;
 import com.shatteredpixel.shatteredpixeldungeon.services.updates.Updates;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.DiligentSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.RatSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ScorpioSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ShieldBreakerSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.SoldierSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.TenguSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Archs;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ExitButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndSeedMenuV2;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndSettings;
 import com.watabou.noosa.Camera;
-import com.watabou.noosa.Game;
-import com.watabou.noosa.Gizmo;
-import com.watabou.noosa.Group;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Music;
-import com.watabou.utils.Callback;
-import com.watabou.utils.DeviceCompat;
-import com.watabou.utils.PointF;
 
 public class TitleScene extends PixelScene {
 
@@ -74,11 +58,7 @@ public class TitleScene extends PixelScene {
 	public void create() {
 		super.create();
 
-		Music.INSTANCE.playTracks(
-				new String[]{Assets.Tracks.THEME_1, Assets.Tracks.THEME_2},
-				new float[]{1, 1},
-				false
-		);
+		Music.INSTANCE.play(Assets.Music.THEME_1, true);
 
 		uiCamera.visible = false;
 
@@ -89,7 +69,7 @@ public class TitleScene extends PixelScene {
 		archs.setSize(w, h);
 		add(archs);
 
-		Image bg = new Image(Assets.Interfaces.TITLE_BG);
+		Image bg = new Image(Assets.Interfaces.SURFACE);
 		bg.scale.set(Math.max(w / bg.width(), h / bg.height()));
 		bg.x = (w - bg.width()) / 2f;
 		bg.y = (h - bg.height()) / 2f;
