@@ -160,6 +160,7 @@ public class SPDSettings extends GameSettings {
 	}
 	
 	public static void quickSwapper(boolean value ){ put( KEY_QUICK_SWAP, value ); }
+	public static void autoIdentify(boolean value ){ put( KEY_AUTO_IDENTIFY, value ); }
 	public static boolean autoIdentify(){ return getBoolean( KEY_AUTO_IDENTIFY, false ); }
 	
 	public static boolean quickSwapper(){ return getBoolean( KEY_QUICK_SWAP, true); }
