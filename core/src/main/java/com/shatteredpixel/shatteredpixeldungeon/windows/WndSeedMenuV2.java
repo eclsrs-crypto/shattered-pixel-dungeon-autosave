@@ -115,7 +115,6 @@ public class WndSeedMenuV2 extends Window {
     private void buildSearchTab() {
         float y = 2;
 
-        // Target count (1..3)
         RedButton btnCount = new RedButton("Целей: " + targetCount + " (из 3)") {
             @Override
             protected void onClick() {
@@ -138,7 +137,6 @@ public class WndSeedMenuV2 extends Window {
         bodyContainer.add(btnDepth);
         y += 16;
 
-        // Sub-tabs for targets 1..targetCount
         float slotW = WIDTH / (float) targetCount;
         for (int i = 0; i < targetCount; i++) {
             final int idx = i;
@@ -256,7 +254,20 @@ public class WndSeedMenuV2 extends Window {
                     List<SeedFinderV2.MatchRecord> res = SeedFinderV2.searchSeeds(
                             slice, searchDepth, requireAll, 1000, 5, 15000L,
                             hc, SPDSettings.challenges(), cancelFlag,
-                            p -> status.text("Проверено: " + p.checked + "/" + p.maxSeeds)
+                            p -> {
+                                final String msg = "Проверено: " + p.checked + "/" + p.maxSeeds;
+                                ShatteredPixelDungeon.scene().add(new Gizmo() {
+                                    boolean done = false;
+                                    @Override
+                                    public void update() {
+                                        if (!done) {
+                                            done = true;
+                                            status.text(msg);
+                                            killAndErase();
+                                        }
+                                    }
+                                });
+                            }
                     );
                     StringBuilder sb = new StringBuilder();
                     if (res.isEmpty()) {
@@ -341,7 +352,7 @@ public class WndSeedMenuV2 extends Window {
         RedButton btnLoad = new RedButton("Показать") {
             @Override
             protected void onClick() {
-                String seedToUse = viewSeed.isEmpty() ? DungeonSeed.convertToText(DungeonSeed.randomSeed()) : viewSeed;
+                String seedToUse = viewSeed.isEmpty() ? SeedFinderV2.seedToString(DungeonSeed.randomSeed()) : viewSeed;
                 new Thread(() -> {
                     HeroClass hc = GamesInProgress.selectedClass != null ? GamesInProgress.selectedClass : HeroClass.WARRIOR;
                     List<SeedFinderV2.LootEntry> entries = SeedFinderV2.inspectFloor(seedToUse, viewDepth, hc, SPDSettings.challenges());
