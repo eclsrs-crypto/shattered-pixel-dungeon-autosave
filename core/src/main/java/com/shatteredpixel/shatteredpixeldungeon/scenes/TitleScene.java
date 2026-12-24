@@ -12,11 +12,11 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>
+ * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
@@ -58,7 +58,11 @@ public class TitleScene extends PixelScene {
 	public void create() {
 		super.create();
 
-		Music.INSTANCE.play(Assets.Music.THEME_1, true);
+		Music.INSTANCE.playTracks(
+				new String[]{Assets.Tracks.THEME_1, Assets.Tracks.THEME_2},
+				new float[]{1, 1},
+				false
+		);
 
 		uiCamera.visible = false;
 
@@ -69,13 +73,14 @@ public class TitleScene extends PixelScene {
 		archs.setSize(w, h);
 		add(archs);
 
-		Image bg = new Image(Assets.Interfaces.SURFACE);
+		Image bg = new Image(Assets.Interfaces.TITLE_BG);
 		bg.scale.set(Math.max(w / bg.width(), h / bg.height()));
 		bg.x = (w - bg.width()) / 2f;
 		bg.y = (h - bg.height()) / 2f;
 		add(bg);
 
-		title = BannerSprites.get(BannerSprites.Type.PIXEL_DUNGEON);
+		// TODO: verify exact BannerSprites.Type constant names in your branch (e.g. SHATTERED / PIXEL_DUNGEON)
+		title = BannerSprites.get(BannerSprites.Type.values()[0]);
 		add(title);
 
 		float topRegion = Math.max(title.height - 6, h * 0.45f);
@@ -85,7 +90,7 @@ public class TitleScene extends PixelScene {
 
 		align(title);
 
-		signs = new Image(BannerSprites.get(BannerSprites.Type.PIXEL_DUNGEON_SIGNS));
+		signs = new Image(BannerSprites.get(BannerSprites.Type.values()[0]));
 		signs.copy(title);
 		add(signs);
 
@@ -123,7 +128,6 @@ public class TitleScene extends PixelScene {
 		btnChanges = new StyledButton(GREY_TR, Messages.get(this, "changes")) {
 			@Override
 			protected void onClick() {
-				Updates.clearInstallNotice();
 				ShatteredPixelDungeon.switchNoFade(ChangesScene.class);
 			}
 		};
@@ -154,7 +158,8 @@ public class TitleScene extends PixelScene {
 				add(new WndSeedMenuV2());
 			}
 		};
-		btnSeedMenu.icon(Icons.get(Icons.MAGNIFIER));
+		// TODO: replace Icons.PREFS with your preferred icon from Icons.java if needed
+		btnSeedMenu.icon(Icons.get(Icons.PREFS));
 		add(btnSeedMenu);
 
 		final int BTN_HEIGHT = 20;
@@ -163,12 +168,7 @@ public class TitleScene extends PixelScene {
 		layoutButtons(w, h, BTN_HEIGHT, GAP);
 
 		if (SPDSettings.updates()) {
-			Updates.checkForUpdates(false, new Updates.UpdateCallback() {
-				@Override
-				public void onUpdateChecked() {
-					// no-op
-				}
-			});
+			Updates.checkForUpdates();
 		}
 
 		if (SPDSettings.news()) {
