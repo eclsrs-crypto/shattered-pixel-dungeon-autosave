@@ -103,6 +103,13 @@ public abstract class Scroll extends Item {
 	
 	@SuppressWarnings("unchecked")
 	public static void initLabels() {
+		if (SPDSettings.autoIdentify()) {
+			handler = new ItemStatusHandler<>( (Class<? extends Scroll>[])Generator.Category.SCROLL.classes, runes );
+			for (Class<? extends Scroll> s : (Class<? extends Scroll>[])Generator.Category.SCROLL.classes) {
+				handler.know( s );
+			}
+			return;
+		}
 		handler = new ItemStatusHandler<>( (Class<? extends Scroll>[])Generator.Category.SCROLL.classes, runes );
 	}
 
