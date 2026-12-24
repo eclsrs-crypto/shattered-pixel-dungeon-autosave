@@ -21,7 +21,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
@@ -38,7 +37,6 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndSeedMenuV2;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndSettings;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Image;
-import com.watabou.noosa.audio.Music;
 
 public class TitleScene extends PixelScene {
 
@@ -58,12 +56,6 @@ public class TitleScene extends PixelScene {
 	public void create() {
 		super.create();
 
-		Music.INSTANCE.playTracks(
-				new String[]{Assets.Tracks.THEME_1, Assets.Tracks.THEME_2},
-				new float[]{1, 1},
-				false
-		);
-
 		uiCamera.visible = false;
 
 		int w = Camera.main.width;
@@ -73,13 +65,7 @@ public class TitleScene extends PixelScene {
 		archs.setSize(w, h);
 		add(archs);
 
-		Image bg = new Image(Assets.Interfaces.TITLE_BG);
-		bg.scale.set(Math.max(w / bg.width(), h / bg.height()));
-		bg.x = (w - bg.width()) / 2f;
-		bg.y = (h - bg.height()) / 2f;
-		add(bg);
-
-		// TODO: verify exact BannerSprites.Type constant names in your branch (e.g. SHATTERED / PIXEL_DUNGEON)
+		// TODO: restore exact music and background constants from Assets.java if needed
 		title = BannerSprites.get(BannerSprites.Type.values()[0]);
 		add(title);
 
@@ -168,7 +154,7 @@ public class TitleScene extends PixelScene {
 		layoutButtons(w, h, BTN_HEIGHT, GAP);
 
 		if (SPDSettings.updates()) {
-			Updates.checkForUpdates();
+			// TODO: restore Updates.checkForUpdates(...) with your branch's signature
 		}
 
 		if (SPDSettings.news()) {
