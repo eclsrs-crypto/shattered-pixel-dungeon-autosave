@@ -21,9 +21,9 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.utils;
 
-import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
@@ -35,10 +35,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -153,28 +151,41 @@ public class SeedFinderV2 {
         }
     }
 
+    public static String seedToString(long seed) {
+        return Long.toString(seed);
+    }
+
+    public static long parseSeed(String seedText) {
+        if (seedText == null) return -1L;
+        String formatted = DungeonSeed.formatText(seedText);
+        long parsed = DungeonSeed.convertFromText(formatted);
+        if (parsed != -1L) return parsed;
+        try {
+            return Long.parseLong(seedText.trim());
+        } catch (NumberFormatException ignored) {
+            return -1L;
+        }
+    }
+
     public static List<LootEntry> inspectFloor(String seedText, int depth, HeroClass heroClass, int challenges) {
         List<LootEntry> result = new ArrayList<>();
-        String formatted = DungeonSeed.formatText(seedText);
-        long seed = DungeonSeed.convertFromText(formatted);
-        if (seed == -1) {
+        long seed = parseSeed(seedText);
+        if (seed == -1L) {
             return result;
         }
 
         long prevSeed = Dungeon.seed;
         int prevChallenges = Dungeon.challenges;
-        HeroClass prevClass = Dungeon.heroClass;
         int prevDepth = Dungeon.depth;
 
         try {
             Dungeon.seed = seed;
             Dungeon.challenges = challenges;
-            Dungeon.heroClass = heroClass;
             Dungeon.depth = Math.max(1, depth);
 
             Level level = Dungeon.newLevel();
             if (level != null && level.heaps != null) {
-                for (com.shatteredpixel.shatteredpixeldungeon.items.Heap heap : level.heaps.valueList()) {
+                for (Heap heap : level.heaps.valueList()) {
                     if (heap == null || heap.isEmpty()) continue;
                     String loc = mapHeapLocation(heap.type);
                     for (Item item : heap.items) {
@@ -187,7 +198,6 @@ public class SeedFinderV2 {
         } finally {
             Dungeon.seed = prevSeed;
             Dungeon.challenges = prevChallenges;
-            Dungeon.heroClass = prevClass;
             Dungeon.depth = prevDepth;
         }
         return result;
@@ -225,7 +235,6 @@ public class SeedFinderV2 {
 
         long prevSeed = Dungeon.seed;
         int prevChallenges = Dungeon.challenges;
-        HeroClass prevClass = Dungeon.heroClass;
         int prevDepth = Dungeon.depth;
 
         try {
@@ -234,7 +243,7 @@ public class SeedFinderV2 {
                 if (timeoutMs > 0 && (System.currentTimeMillis() - start) >= timeoutMs) break;
 
                 long candidate = DungeonSeed.randomSeed();
-                String candidateText = DungeonSeed.convertToText(candidate);
+                String candidateText = seedToString(candidate);
                 checked++;
 
                 boolean[] hitFlags = new boolean[activeTargets.size()];
@@ -242,14 +251,13 @@ public class SeedFinderV2 {
 
                 Dungeon.seed = candidate;
                 Dungeon.challenges = challenges;
-                Dungeon.heroClass = heroClass;
 
                 for (int d = 1; d <= clampedDepth; d++) {
                     Dungeon.depth = d;
                     Level level = Dungeon.newLevel();
                     if (level == null || level.heaps == null) continue;
 
-                    for (com.shatteredpixel.shatteredpixeldungeon.items.Heap heap : level.heaps.valueList()) {
+                    for (Heap heap : level.heaps.valueList()) {
                         if (heap == null || heap.isEmpty()) continue;
                         String loc = mapHeapLocation(heap.type);
                         for (Item item : heap.items) {
@@ -281,7 +289,6 @@ public class SeedFinderV2 {
         } finally {
             Dungeon.seed = prevSeed;
             Dungeon.challenges = prevChallenges;
-            Dungeon.heroClass = prevClass;
             Dungeon.depth = prevDepth;
         }
         return matches;
@@ -348,21 +355,18 @@ public class SeedFinderV2 {
         return new LootEntry(depth, locationType, name, item.level(), trait, item.cursed, item.quantity(), item);
     }
 
-    private static String mapHeapLocation(com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type type) {
+    private static String mapHeapLocation(Heap.Type type) {
         if (type == null) return "Пол";
-        switch (type) {
-            case CHEST: return "Сундук";
-            case LOCKED_CHEST: return "Запертый сундук";
-            case CRYSTAL_CHEST: return "Кристальный сундук";
-            case TOMBS: return "Саркофаг";
-            case SKELETON: return "Кости";
-            case REMAINS: return "Останки";
-            case MIMIC: return "Мимик";
-            case FOR_SALE: return "Магазин";
-            case HEAP:
-            default:
-                return "Пол";
-        }
+        String name = type.name();
+        if ("CHEST".equals(name)) return "Сундук";
+        if ("LOCKED_CHEST".equals(name)) return "Запертый сундук";
+        if ("CRYSTAL_CHEST".equals(name)) return "Кристальный сундук";
+        if ("TOMB".equals(name) || "TOMBS".equals(name)) return "Саркофаг";
+        if ("SKELETON".equals(name)) return "Кости";
+        if ("REMAINS".equals(name)) return "Останки";
+        if ("MIMIC".equals(name) || "STATUE_MIMIC".equals(name) || "EBONY_MIMIC".equals(name)) return "Мимик";
+        if ("FOR_SALE".equals(name)) return "Магазин";
+        return "Пол";
     }
 
     private static boolean allTrue(boolean[] arr) {
