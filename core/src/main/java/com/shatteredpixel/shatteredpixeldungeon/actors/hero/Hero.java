@@ -166,6 +166,7 @@ import com.shatteredpixel.shatteredpixeldungeon.mechanics.ShadowCaster;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.AlchemyScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.WelcomeScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -2317,6 +2318,17 @@ public class Hero extends Char {
 
 		if (cause instanceof Hero.Doom) {
 			((Hero.Doom)cause).onDeath();
+		}
+
+		if (GamesInProgress.restoreCheckpoint( GamesInProgress.curSlot )) {
+			Game.runOnRenderThread(new Callback() {
+				@Override
+				public void call() {
+					InterlevelScene.mode = InterlevelScene.Mode.CONTINUE;
+					Game.switchScene( InterlevelScene.class );
+				}
+			});
+			return;
 		}
 
 		Dungeon.deleteGame( GamesInProgress.curSlot, true );
