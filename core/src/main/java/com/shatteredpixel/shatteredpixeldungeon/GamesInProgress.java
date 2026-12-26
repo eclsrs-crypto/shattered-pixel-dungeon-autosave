@@ -80,10 +80,10 @@ public class GamesInProgress {
 
 	public static int getCheckpointDepth( int slot ){
 		String folder = gameFolder(slot);
-		File cpDepthFile = FileUtils.getFileHandle(folder + "/" + CP_PREFIX + "depth.dat");
-		if (cpDepthFile.exists()){
+		String path = folder + "/" + CP_PREFIX + "depth.dat";
+		if (FileUtils.fileExists(path)){
 			try {
-				Bundle b = FileUtils.bundleFromFile(folder + "/" + CP_PREFIX + "depth.dat");
+				Bundle b = FileUtils.bundleFromFile(path);
 				return b.getInt("cp_depth");
 			} catch (Exception ignored){}
 		}
