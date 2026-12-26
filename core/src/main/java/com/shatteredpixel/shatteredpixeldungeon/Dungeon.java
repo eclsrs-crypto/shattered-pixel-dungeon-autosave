@@ -510,7 +510,9 @@ public class Dungeon {
 		observe();
 		try {
 			saveAll();
-			GamesInProgress.saveCheckpoint( GamesInProgress.curSlot );
+			if (!GamesInProgress.hasCheckpoint( GamesInProgress.curSlot ) || Dungeon.depth > GamesInProgress.getCheckpointDepth( GamesInProgress.curSlot )){
+				GamesInProgress.saveCheckpoint( GamesInProgress.curSlot );
+			}
 		} catch (IOException e) {
 			ShatteredPixelDungeon.reportException(e);
 			/*This only catches IO errors. Yes, this means things can go wrong, and they can go wrong catastrophically.

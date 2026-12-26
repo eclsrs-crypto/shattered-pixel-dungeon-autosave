@@ -123,7 +123,6 @@ public class SPDSettings extends GameSettings {
 	public static final String KEY_UI_SIZE 	    = "full_ui";
 	public static final String KEY_SCALE		= "scale";
 	public static final String KEY_QUICK_SWAP	= "quickslot_swapper";
-	public static final String KEY_AUTO_IDENTIFY	= "auto_identify";
 	public static final String KEY_FLIPTOOLBAR	= "flipped_ui";
 	public static final String KEY_FLIPTAGS 	= "flip_tags";
 	public static final String KEY_BARMODE		= "toolbar_mode";
@@ -160,8 +159,6 @@ public class SPDSettings extends GameSettings {
 	}
 	
 	public static void quickSwapper(boolean value ){ put( KEY_QUICK_SWAP, value ); }
-	public static void autoIdentify(boolean value ){ put( KEY_AUTO_IDENTIFY, value ); }
-	public static boolean autoIdentify(){ return getBoolean( KEY_AUTO_IDENTIFY, false ); }
 	
 	public static boolean quickSwapper(){ return getBoolean( KEY_QUICK_SWAP, true); }
 	
@@ -228,6 +225,9 @@ public class SPDSettings extends GameSettings {
 	public static final String KEY_SUPPORT_NAGGED= "support_nagged";
 	public static final String KEY_VICTORY_NAGGED= "victory_nagged";
 	public static final String KEY_VAULT_INJURE_WARNS = "vault_injure_warns";
+	public static final String KEY_AUTO_IDENTIFY = "auto_identify";
+	public static void autoIdentify( boolean value ){ put( KEY_AUTO_IDENTIFY, value ); }
+	public static boolean autoIdentify(){ return getBoolean( KEY_AUTO_IDENTIFY, false ); }
 	
 	public static void intro( boolean value ) {
 		put( KEY_INTRO, value );

@@ -78,6 +78,18 @@ public class GamesInProgress {
 				&& FileUtils.fileLength(cpGame) > 1;
 	}
 
+	public static int getCheckpointDepth( int slot ){
+		String folder = gameFolder(slot);
+		File cpDepthFile = FileUtils.getFileHandle(folder + "/" + CP_PREFIX + "depth.dat");
+		if (cpDepthFile.exists()){
+			try {
+				Bundle b = FileUtils.bundleFromFile(folder + "/" + CP_PREFIX + "depth.dat");
+				return b.getInt("cp_depth");
+			} catch (Exception ignored){}
+		}
+		return -1;
+	}
+
 	public static void saveCheckpoint( int slot ){
 		if (!gameExists(slot)) return;
 		try {
