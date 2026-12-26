@@ -129,6 +129,7 @@ public class WndResurrect extends Window {
 		Catalog.countUse(Ankh.class);
 
 		ankh.detach(Dungeon.hero.belongings.backpack);
+		com.shatteredpixel.shatteredpixeldungeon.GamesInProgress.deleteCheckpoint(com.shatteredpixel.shatteredpixeldungeon.GamesInProgress.curSlot);
 
 		if (btnItem1.item() != null){
 			btnItem1.item().keptThoughLostInvent = true;
