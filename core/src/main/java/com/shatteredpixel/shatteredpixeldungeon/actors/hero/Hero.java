@@ -2213,6 +2213,7 @@ public class Hero extends Char {
 				Catalog.countUse(Ankh.class);
 
 				ankh.detach(belongings.backpack);
+				com.shatteredpixel.shatteredpixeldungeon.GamesInProgress.deleteCheckpoint(com.shatteredpixel.shatteredpixeldungeon.GamesInProgress.curSlot);
 
 				for (Char ch : Actor.chars()) {
 					if (ch instanceof DriedRose.GhostHero) {
