@@ -228,6 +228,9 @@ public class SPDSettings extends GameSettings {
 	public static final String KEY_AUTO_IDENTIFY = "auto_identify";
 	public static void autoIdentify( boolean value ){ put( KEY_AUTO_IDENTIFY, value ); }
 	public static boolean autoIdentify(){ return getBoolean( KEY_AUTO_IDENTIFY, false ); }
+	public static final String KEY_DISABLE_HUNGER = "disable_hunger";
+	public static void disableHunger( boolean value ){ put( KEY_DISABLE_HUNGER, value ); }
+	public static boolean disableHunger(){ return getBoolean( KEY_DISABLE_HUNGER, false ); }
 	
 	public static void intro( boolean value ) {
 		put( KEY_INTRO, value );
